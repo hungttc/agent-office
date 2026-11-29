@@ -172,9 +172,9 @@ describe('FakeWorldApi', () => {
     await api.logout();
     expect(await api.register({ email: 'x@exemplo.com', password: 'curta', name: 'a!', locale: 'pt-BR' })).toMatchObject({ code: 'name_invalid', status: 422 });
     expect(await api.register({ email: 'x@exemplo.com', password: 'cavalo correto bateria', name: 'Admin', locale: 'pt-BR' })).toMatchObject({ code: 'name_blocked' });
-    // "Pixel Dev" é a reserva da conta da demonstração; "Marina" é de um personagem fixo.
+    // "Pixel Dev" é a reserva da conta da demonstração; "Lan" é de um personagem fixo.
     expect(await api.register({ email: 'x@exemplo.com', password: 'cavalo correto bateria', name: 'pixel dev', locale: 'pt-BR' })).toMatchObject({ code: 'name_taken', status: 409 });
-    expect(await api.register({ email: 'x@exemplo.com', password: 'cavalo correto bateria', name: 'MARINA', locale: 'pt-BR' })).toMatchObject({ code: 'name_taken' });
+    expect(await api.register({ email: 'x@exemplo.com', password: 'cavalo correto bateria', name: 'LAN', locale: 'pt-BR' })).toMatchObject({ code: 'name_taken' });
     expect((await api.register({ email: 'x@exemplo.com', password: 'cavalo correto bateria', name: 'Xis Pixel', locale: 'pt-BR' })).ok).toBe(true);
     await api.verify({ email: 'x@exemplo.com', code: FAKE_CODE });
     // Sem `name` no corpo: o personagem nasce com a reserva; com `name`, ele é ignorado.
@@ -216,7 +216,7 @@ describe('FakeWorldApi', () => {
 
   it('personagem: nome em uso, reservado, inválido e traços que não combinam (editando: o nome vem do corpo)', async () => {
     const api = fake({ state: 'approved' });
-    expect(await api.saveCharacter({ ...CHARACTER, name: 'Marina' })).toMatchObject({ code: 'name_taken' });
+    expect(await api.saveCharacter({ ...CHARACTER, name: 'Lan' })).toMatchObject({ code: 'name_taken' });
     expect(await api.saveCharacter({ ...CHARACTER, name: 'Admin' })).toMatchObject({ code: 'name_blocked' });
     expect(await api.saveCharacter({ ...CHARACTER, name: 'a!' })).toMatchObject({ code: 'name_invalid' });
     expect(await api.saveCharacter({ ...CHARACTER, traits: ['timidez', 'piadas'] })).toMatchObject({ code: 'invalid' });

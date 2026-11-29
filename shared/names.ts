@@ -5,23 +5,23 @@ export interface PersonName {
   look: 'f' | 'm';
 }
 
-// Nomes brasileiros para os personagens. Sem duplicatas e sem variações quase iguais
+// Nomes vietnamitas para os personagens. Sem duplicatas e sem variações quase iguais
 // (ex.: Thiago/Tiago), para que cada personagem seja inconfundível no escritório.
 const F = [
-  'Ana', 'Beatriz', 'Camila', 'Daniela', 'Eduarda', 'Fernanda', 'Gabriela', 'Helena', 'Isabela', 'Júlia',
-  'Larissa', 'Mariana', 'Natália', 'Olívia', 'Paula', 'Rebeca', 'Sofia', 'Tatiana', 'Valentina', 'Yasmin',
-  'Alice', 'Bianca', 'Cecília', 'Débora', 'Elisa', 'Flávia', 'Giovana', 'Heloísa', 'Iara', 'Jéssica',
-  'Lívia', 'Manuela', 'Melissa', 'Nina', 'Priscila', 'Rafaela', 'Sabrina', 'Teresa', 'Vitória', 'Zoe',
-  'Aline', 'Bruna', 'Clara', 'Estela', 'Fabiana', 'Glória', 'Ingrid', 'Joana', 'Kátia', 'Lara',
-  'Maitê', 'Mirela', 'Noemi', 'Pietra', 'Renata', 'Simone', 'Sara', 'Vanessa', 'Luana', 'Marina',
+  'Lan', 'Mai', 'Hoa', 'Linh', 'Hương', 'Trang', 'Huyền', 'Nga', 'Thảo', 'Phương',
+  'Trâm', 'Quỳnh', 'Ngọc', 'Hạnh', 'Vân', 'Thu', 'Hằng', 'Chi', 'Duyên', 'Yến',
+  'Thủy', 'Giang', 'Hiền', 'Diệp', 'Khánh', 'Tâm', 'Nhi', 'Nhung', 'Oanh', 'Loan',
+  'Xuân', 'Kim', 'Bích', 'Giao', 'Hoài', 'Uyên', 'Trinh', 'Quyên', 'Nhàn', 'Vy',
+  'Tuyết', 'Thương', 'Lệ', 'Nhu', 'Ánh', 'Băng', 'Châu', 'Diễm', 'Đào', 'Hồng',
+  'Thắm', 'Nguyệt', 'Quế', 'Sương', 'Tuyền', 'My', 'Hà', 'Thi', 'Diệu', 'Nhã',
 ];
 const M = [
-  'Arthur', 'Bruno', 'Caio', 'Diego', 'Enzo', 'Felipe', 'Gustavo', 'Henrique', 'Igor', 'João',
-  'Kauã', 'Lucas', 'Mateus', 'Nicolas', 'Otávio', 'Pedro', 'Rafael', 'Samuel', 'Thiago', 'Vinícius',
-  'Bernardo', 'Danilo', 'Davi', 'Emanuel', 'Fábio', 'Gael', 'Heitor', 'Hugo', 'Joaquim', 'Jorge',
-  'Leonardo', 'Lorenzo', 'Luan', 'Marcelo', 'Murilo', 'Noah', 'Otto', 'Raul', 'Renato', 'Ricardo',
-  'Rodrigo', 'Sérgio', 'Theo', 'Tomás', 'Ulisses', 'Vicente', 'Wagner', 'Yuri', 'Augusto', 'Benício',
-  'César', 'Douglas', 'Elias', 'Francisco', 'Guilherme', 'Ícaro', 'Jonas', 'Leandro', 'Miguel', 'Paulo',
+  'Nam', 'Hùng', 'Dũng', 'Minh', 'Tuấn', 'Quang', 'Hải', 'Long', 'Khang', 'Phúc',
+  'Đức', 'Thắng', 'Sơn', 'Hiếu', 'Kiên', 'Trung', 'Vũ', 'Huy', 'Đạt', 'Tùng',
+  'Thịnh', 'Hoàng', 'Việt', 'Khôi', 'Bảo', 'Cường', 'Toàn', 'An', 'Phong', 'Thành',
+  'Khải', 'Vinh', 'Duy', 'Nghĩa', 'Lộc', 'Hào', 'Phú', 'Quân', 'Tiến', 'Hậu',
+  'Thiện', 'Kha', 'Nhật', 'Trường', 'Lâm', 'Khoa', 'Phát', 'Thái', 'Danh', 'Tân',
+  'Chiến', 'Lợi', 'Toản', 'Đăng', 'Thức', 'Đông', 'Bách', 'Tín', 'Quốc', 'Bình',
 ];
 
 export const NAME_POOL: readonly PersonName[] = Object.freeze(

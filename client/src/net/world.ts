@@ -533,14 +533,14 @@ export const FAKE_UPLINK: Readonly<WorldUplink> = {
       id: 'f_8c1e5f7a2b',
       agents: [
         {
-          id: 'a_3f9d2c7e', kind: 'main', provider: 'claude', status: 'working', look: 'f', name: 'Marina',
+          id: 'a_3f9d2c7e', kind: 'main', provider: 'claude', status: 'working', look: 'f', name: 'Lan',
           parts: {
             skin: '#e8b48c', hair: '#2b1d14', hairStyle: 'bob', eyes: '#3b5a7a', top: '#4a6fa5', topStyle: 'hoodie',
             bottom: '#2f3542', bottomStyle: 'pants', shoes: '#ffffff', accessory: 'glasses', accessoryColor: '#222222', facialHair: 'none',
           },
         },
         {
-          id: 'a_71c0b5a9', kind: 'sub', parentId: 'a_3f9d2c7e', provider: 'claude', status: 'working', look: 'm', name: 'Caio',
+          id: 'a_71c0b5a9', kind: 'sub', parentId: 'a_3f9d2c7e', provider: 'claude', status: 'working', look: 'm', name: 'Nam',
           parts: {
             skin: '#c68642', hair: '#1c1c1c', hairStyle: 'short', eyes: '#4a3728', top: '#3d8b5f', topStyle: 'tshirt',
             bottom: '#2c2c35', bottomStyle: 'pants', shoes: '#3a2a20', accessory: 'headphones', accessoryColor: '#1f1f24', facialHair: 'stubble',
@@ -552,7 +552,7 @@ export const FAKE_UPLINK: Readonly<WorldUplink> = {
       id: 'f_02aa91c4de',
       agents: [
         {
-          id: 'a_b2e74d10', kind: 'main', provider: 'codex', status: 'idle', look: 'm', name: 'Rafael',
+          id: 'a_b2e74d10', kind: 'main', provider: 'codex', status: 'idle', look: 'm', name: 'Khôi',
           parts: {
             skin: '#8d5524', hair: '#0f0f0f', hairStyle: 'buzz', eyes: '#2b1d14', top: '#a5463d', topStyle: 'polo',
             bottom: '#4b5563', bottomStyle: 'shorts', shoes: '#f2f2f2', accessory: 'none', accessoryColor: '#222222', facialHair: 'beard',
@@ -576,7 +576,7 @@ export const FAKE_PASSWORD = 'uma senha bem comprida';
 export const FAKE_CODE = '123456';
 
 /** Nomes que o falso diz que já estão em uso (para ver o erro na demonstração). */
-const FAKE_TAKEN = ['marina', 'caio', 'rafael'];
+const FAKE_TAKEN = ['lan', 'nam', 'khoi']; // playerNameKey tira os acentos: "khôi" -> "khoi".
 
 function maskEmail(email: string): string {
   const [user, domain = ''] = email.split('@');

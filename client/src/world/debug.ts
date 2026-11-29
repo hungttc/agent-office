@@ -91,7 +91,8 @@ export interface WorldDebug {
   readonly camera: Camera;
 }
 
-const NAMES = ['Lia', 'Otávio', 'Bruna', 'Caio', 'Iara', 'Rui', 'Nina', 'Davi', 'Tais', 'Ivo'];
+// Lista própria, independente de shared/names.ts: só para os agentes de depuração/demonstração.
+const NAMES = ['Linh', 'Khôi', 'Trang', 'Nam', 'Hoa', 'Hải', 'Nhi', 'Tùng', 'Vy', 'Bình'];
 
 export function createDebug(sim: Sim, renderer: Renderer, camera: Camera, onCameraMoved: () => void): WorldDebug {
   let seq = 0;

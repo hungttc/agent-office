@@ -62,7 +62,7 @@ import {
 import type { WorldConfig } from '../config';
 import { log } from '../log';
 import { encodeAltchaPayload, solveAltcha } from './altcha';
-import { CLIENT_ERROR, type WorldClient, type WorldResult } from './client';
+import { CLIENT_ERROR, isWorldLocale, type WorldClient, type WorldResult } from './client';
 import type { WorldSession, WorldSettingsStore } from './settings';
 import type { OwnerSocial } from './social';
 import { backoffDelay, UPLINK_TIMING, type BuildingUplink } from './uplink';
@@ -391,7 +391,10 @@ export class WorldService {
       const client = this.o.client!;
       const altcha = await this.altcha(client);
       if (!altcha.ok) return altcha;
-      const locale = input.locale ?? this.o.locale?.() ?? (getLocale() as WorldLocale);
+      // getLocale() pode devolver um idioma da interface sem equivalente no Habblaud World (ex.: vi); nesse caso,
+      // envia o idioma de origem (pt-BR) em vez de um valor que o protocolo do mundo não reconhece.
+      const detected = getLocale();
+      const locale = input.locale ?? this.o.locale?.() ?? (isWorldLocale(detected) ? detected : 'pt-BR');
       return client.register({
         email: input.email,
         password: input.password,
