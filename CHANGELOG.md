@@ -10,6 +10,17 @@ do meio (0.**3**.0).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Interface em vietnamita.** O Habblaud agora tem a interface completa (e as traduções de erros, logs e
+  scripts de instalação) também em vietnamita, ao lado do português, inglês, espanhol e francês. Escolha em
+  **Configurações › Idioma**.
+
+### Alterado
+
+- **Nomes dos personagens.** A lista de nomes sorteados para os agentes no escritório passou de nomes
+  brasileiros para nomes vietnamitas.
+
 ## [1.0.3] - 2026-10-16
 
 ### Corrigido

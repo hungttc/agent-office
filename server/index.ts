@@ -40,7 +40,6 @@ import { CodexSource } from './sources/codex/source';
 import { createBuildReader, readBuildInfo } from './build';
 import { UpdateChecker } from './updates/checker';
 import { getLocale, tr } from '../shared/i18n';
-import type { WorldLocale } from '../shared/world/protocol';
 import { createCliRunner, createOpener, SpawnService } from './spawn/spawn';
 import { runnableClaudeBin } from './claude-bin';
 import { AttachmentStore } from './spawn/attachments';
@@ -50,7 +49,7 @@ import { DictationService } from './dictation/dictation';
 import { createWhisperTranscriber, findWhisper } from './dictation/whisper';
 import { DeliveryIndex } from './deliveries/deliveries';
 import { FileFetcher } from './deliveries/fetcher';
-import { WorldClient } from './world/client';
+import { isWorldLocale, WorldClient } from './world/client';
 import { createWorldRoutes } from './world/http';
 import { WorldService } from './world/service';
 import { WorldSettingsStore } from './world/settings';
@@ -162,7 +161,12 @@ const worldUplink =
           const b = readBuildInfo(config.rootDir);
           return { commit: b.commit, dirty: b.dirty };
         },
-        locale: () => getLocale() as WorldLocale,
+        // getLocale() pode devolver um idioma da interface sem equivalente no Habblaud World (ex.: vi); nesse
+        // caso, manda o idioma de origem (pt-BR) em vez de um valor que o protocolo do mundo não reconhece.
+        locale: () => {
+          const l = getLocale();
+          return isWorldLocale(l) ? l : 'pt-BR';
+        },
         store: worldStore,
         canAct: () => config.terminal,
         agents: () => office.list(),
